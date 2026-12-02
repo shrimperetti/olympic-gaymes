@@ -3,14 +3,14 @@ import pygame
 PLAYER_SIZE_X = 120
 PLAYER_SIZE_Y = 120
 
-PLAYER_SPEED = 300
+PLAYER_SPEED = 500
 
 PLAYER_MAX_POS_X = 600
 PLAYER_MIN_POS_X = 0 
 PLAYER_MAX_POS_Y = 600
 PLAYER_MIN_POS_Y = 0
 
-class Player:
+class Player(pygame.sprite.Sprite):
     name, pos, score, color = None, None, None, None
     count = 0
     id = 0
@@ -32,6 +32,9 @@ class Player:
                     'right': pygame.K_RIGHT,
                 },
                 init_color="red"):
+        
+        pygame.sprite.Sprite.__init__(self)
+        
         # self.name = init_name
         Player.count += 1
         self.id = Player.count
@@ -40,9 +43,9 @@ class Player:
         self.score = init_score
         self.movement = init_movement
         self.color = init_color
-        self.player_fig = pygame.image.load("p.png")
-        self.player_fig = pygame.transform.smoothscale(self.player_fig, (PLAYER_SIZE_X, PLAYER_SIZE_Y))
-        self.rect = self.player_fig.get_rect()
+        self.image = pygame.image.load("p.png")
+        self.image = pygame.transform.smoothscale(self.image, (PLAYER_SIZE_X, PLAYER_SIZE_Y))
+        self.rect = self.image.get_rect()
         print(self)
 
     def __str__(self):
@@ -51,7 +54,7 @@ class Player:
         out += f"pos: {self.pos}\n"
         out += f"score: {self.score}\n"
         out += f"color: {self.color}\n"
-        out += f"rect: {self.rect}\n"
+        # out += f"rect: {self.rect}\n"
         return out
 
     def move(self, keys, delta_time, screen, net):
@@ -87,5 +90,5 @@ class Player:
         # self.clamp_ip(screen.get_rect())
             
     def draw_player(self, screen):
-        screen.blit(self.player_fig, self.pos)
-        self.rect = self.player_fig.get_rect()
+        screen.blit(self.image, self.pos)
+        self.rect = self.image.get_rect()

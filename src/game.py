@@ -1,4 +1,3 @@
-# Example file showing a circle moving on screen
 import pygame
 from player import Player
 
@@ -51,8 +50,16 @@ player2 = Player(
     init_color = "blue",
 )
 
-pygame.key.set_repeat(50,50)
-running = True # activation as last line of setup 
+# net = pygame.sprite.Sprite()
+# net_height = screen.get_height()*3/4
+# net.image = pygame.Surface([net_width, net_height])
+# net.image.fill((255, 255, 255))
+# net.rect = net.image.get_rect()
+
+pygame.key.set_repeat(50, 50)
+running = True # activation as last line of setup
+
+##### GAME LOOP #####
 
 while running:
     pygame.display.set_caption(window_caption)
@@ -71,8 +78,6 @@ while running:
     im_a_rect = pygame.Rect((rect_left, rect_top), (net_width, rect_height)) 
     pygame.draw.rect(screen, "white", im_a_rect, width=net_width)
     
-
-
     # player1.fig_draw(screen)
     # player2.fig_draw(screen)
     player1.draw_player(screen)
